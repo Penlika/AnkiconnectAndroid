@@ -49,14 +49,18 @@ public class Service extends android.app.Service {
                 .setOngoing(true)
                 .build();
 
-        startForeground(1, notification);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(1, notification, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(1, notification);
+        }
 
         return START_STICKY;
     }
 
     @Override
     public void onDestroy() {
-        server.stop();
+        if (server != null) server.stop(); // null when the port was busy and the server never started
         super.onDestroy();
     }
 
