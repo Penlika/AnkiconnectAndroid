@@ -1,0 +1,4 @@
+git clone https://github.com/Penlika/AnkiconnectAndroid
+cd AnkiconnectAndroid
+git pull "C:\Users\Penlika\Downloads\ankiconnect-1.16-local.bundle" release-1.16
+git push
